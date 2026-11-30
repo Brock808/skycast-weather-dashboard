@@ -33,7 +33,7 @@ body {
     var(--pageBackgroundTop),
     var(--pageBackgroundBottom)
   );
-  height: 100vh;
+  min-height: 100vh;
   font-family: "DM Sans", "Segoe UI", Roboto;
 }
 
@@ -112,6 +112,10 @@ body {
 }
 
 /* Footer */
+#footer {
+  background-color: #0f172a;
+}
+
 .largeIcon {
   width: 300px;
 }

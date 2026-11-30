@@ -1,7 +1,160 @@
-$.ajax({
-  url: "https://api.open-meteo.com/v1/forecast?latitude=59.91&longitude=10.75&current=temperature_2m,apparent_temperature,relative_humidity_2m,wind_speed_10m,weather_code,is_day&daily=temperature_2m_max,temperature_2m_min,weather_code,precipitation_probability_max&forecast_days=7&timezone=auto",
+$(function () {
+  // Save Data
+  let weatherData = null;
+  let cityData = null;
 
-  success: function (data) {
-    console.log(data);
-  },
+  function loadData() {
+    $.ajax({
+      url: "https://api.open-meteo.com/v1/forecast?latitude=59.91&longitude=10.75&current=temperature_2m,apparent_temperature,relative_humidity_2m,wind_speed_10m,weather_code,is_day&daily=temperature_2m_max,temperature_2m_min,weather_code,precipitation_probability_max&forecast_days=7&timezone=auto",
+
+      success: function (data) {
+        weatherData = data;
+        console.log(weatherData);
+        showData();
+      },
+    });
+
+    $.ajax({
+      url: "https://geocoding-api.open-meteo.com/v1/search?name=Oslo&count=5&language=en",
+
+      success: function (data) {
+        cityData = data;
+        console.log(cityData);
+        showData();
+      },
+    });
+  }
+
+  //Helper functions
+  function weatherCodeToText(code) {
+    if (code === 0) {
+      return `Clear sky <i class="bi bi-sun"></i>`;
+    }
+    if (code === 1 || code === 2) {
+      return `Partly cloudy <i class="bi bi-cloud-sun"></i>`;
+    }
+    if (code === 3) {
+      return `Overcast <i class="bi bi-cloud"></i>`;
+    }
+    if (code === 45 || code === 48) {
+      return `Fog <i class="bi bi-cloud-fog"></i>`;
+    }
+    if (code === 51 || code === 53 || code === 55) {
+      return `Drizzle <i class="bi bi-cloud-drizzle"></i>`;
+    }
+    if (code === 56 || code === 57) {
+      return `Freezing drizzle <i class="bi bi-cloud-sleet"></i>`;
+    }
+    if (code === 61 || code === 63 || code === 65) {
+      return `Rain <i class="bi bi-cloud-rain"></i>`;
+    }
+    if (code === 66 || code === 67) {
+      return `Freezing rain <i class="bi bi-cloud-sleet"></i>`;
+    }
+    if (code >= 71 && code <= 77) {
+      return `Snow <i class="bi bi-snow"></i>`;
+    }
+    if (code >= 80 && code <= 82) {
+      return `Rain showers <i class="bi bi-cloud-rain-heavy"></i>`;
+    }
+    if (code === 85 || code === 86) {
+      return `Snow showers <i class="bi bi-cloud-snow"></i>`;
+    }
+    if (code === 95) {
+      return `Thunderstorm <i class="bi bi-cloud-lightning"></i>`;
+    }
+    if (code === 96 || code === 99) {
+      return `Thunderstorm with hail <i class="bi bi-cloud-lightning-rain"></i>`;
+    }
+
+    return `Unknown <i class="bi bi-question-circle"></i>`;
+  }
+
+  //Clock Function
+  function liveClock() {
+    let date = new Date();
+    let getH = date.getHours() < 10 ? "0" + date.getHours() : date.getHours();
+    let getM =
+      date.getMinutes() < 10 ? "0" + date.getMinutes() : date.getMinutes();
+    let getS =
+      date.getSeconds() < 10 ? "0" + date.getSeconds() : date.getSeconds();
+
+    return `${getH}:${getM}:${getS}`;
+  }
+
+  //render forecast
+  function loadSixDays() {
+    // Clean row first
+    $("#nextDaysRow").empty();
+
+    //Make the card
+    for (let i = 1; i < weatherData.daily.time.length; i++) {
+      //FixingDaysNameFirst
+      const date = new Date(weatherData.daily.time[i] + "T00:00");
+      const dayName = date.toLocaleDateString("en-US", { weekday: "long" });
+      $("#nextDaysRow").append(`
+    <div class="col-4">
+      <div class="mainCard mb-3">
+      <p class="ps-3 pt-2 fs-2">${dayName}</p>
+      <p class="text-center fs-4">${weatherCodeToText(weatherData.daily.weather_code[i])}</p>
+      <p class="ps-2">Max: ${weatherData.daily.temperature_2m_max[i]} ${weatherData.daily_units.temperature_2m_max}</p>
+      <p class=ps-2>Min: ${weatherData.daily.temperature_2m_min[i]} ${weatherData.daily_units.temperature_2m_min}</p>
+      </div>
+    </div>
+    `);
+    }
+  }
+
+  // Load data on page
+  function showData() {
+    if (weatherData === null || cityData === null) {
+      return;
+    }
+
+    //Start project
+    //Update main page
+    // City and country
+    $("#updateCity").text(
+      `${cityData.results[0].name}, ${cityData.results[0].country}`,
+    );
+
+    // currentWetherNumber and text and last update
+    $("#currentWetherNumber").text(
+      `${
+        weatherData.current.temperature_2m
+      } ${weatherData.current_units.apparent_temperature}`,
+    );
+    $("#currentWetherText").html(
+      weatherCodeToText(weatherData.current.weather_code),
+    );
+    $("#lastUpdate").text(` ${liveClock()}`);
+
+    //Feels like/ humidity, wind
+    $("#feelsLike").text(
+      " " +
+        weatherData.current.apparent_temperature +
+        weatherData.current_units.apparent_temperature,
+    );
+    $("#humidity").text(
+      " " +
+        weatherData.current.relative_humidity_2m +
+        weatherData.current_units.relative_humidity_2m,
+    );
+    $("#wind").text(
+      " " +
+        weatherData.current.wind_speed_10m +
+        " " +
+        weatherData.current_units.wind_speed_10m,
+    );
+
+    //load6Days
+    loadSixDays();
+  }
+
+  //load data and rest of the page
+  //Clock
+  setInterval(() => {
+    $("#liveClock").text(liveClock());
+  }, 1000);
+  loadData();
 });

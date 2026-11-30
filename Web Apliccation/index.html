@@ -24,7 +24,9 @@
 
   <body>
     <header>
-      <p class="d-flex justify-content-center pt-3">Future live clock</p>
+      <p id="liveClock" class="d-flex justify-content-center pt-3">
+        Future live clock
+      </p>
       <div class="container">
         <div
           id="hudSkyCast"
@@ -95,14 +97,14 @@
 
             <!-- Next 7 days -->
             <section class="card p-2">
-              <h2>Next 7 days:</h2>
-              <div id="nextDaysRow" class="row"></div>
+              <h2 class="ps-4">Next 6 days:</h2>
+              <div id="nextDaysRow" class="row p-2 g-3"></div>
             </section>
           </div>
         </div>
       </div>
     </main>
-    <footer>
+    <footer id="footer">
       <hr />
       <div class="container d-flex justify-content-center align-items-center">
         <img
@@ -111,7 +113,7 @@
           alt="footerIcon"
         />
         <p class="secondaryText">
-          First proyect with API by Marcos Cattaneo student at Noroff Norway
+          First project with API by Marcos Cattaneo student at Noroff Norway
         </p>
       </div>
     </footer>
