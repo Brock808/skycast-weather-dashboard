@@ -3,24 +3,23 @@ $(function () {
   let weatherData = null;
   let cityData = null;
 
-  function loadData() {
+  function loadData(cityName) {
     $.ajax({
-      url: "https://api.open-meteo.com/v1/forecast?latitude=59.91&longitude=10.75&current=temperature_2m,apparent_temperature,relative_humidity_2m,wind_speed_10m,weather_code,is_day&daily=temperature_2m_max,temperature_2m_min,weather_code,precipitation_probability_max&forecast_days=7&timezone=auto",
-
-      success: function (data) {
-        weatherData = data;
-        console.log(weatherData);
-        showData();
-      },
-    });
-
-    $.ajax({
-      url: "https://geocoding-api.open-meteo.com/v1/search?name=Oslo&count=5&language=en",
+      url: `https://geocoding-api.open-meteo.com/v1/search?name=${cityName}&count=5&language=en`,
 
       success: function (data) {
         cityData = data;
         console.log(cityData);
-        showData();
+
+        $.ajax({
+          url: `https://api.open-meteo.com/v1/forecast?latitude=${cityData.results[0].latitude}&longitude=${cityData.results[0].longitude}&current=temperature_2m,apparent_temperature,relative_humidity_2m,wind_speed_10m,weather_code,is_day&daily=temperature_2m_max,temperature_2m_min,weather_code,precipitation_probability_max&forecast_days=7&timezone=auto`,
+
+          success: function (data) {
+            weatherData = data;
+            console.log(weatherData);
+            showData();
+          },
+        });
       },
     });
   }
@@ -156,5 +155,17 @@ $(function () {
   setInterval(() => {
     $("#liveClock").text(liveClock());
   }, 1000);
-  loadData();
+
+  //search city
+  $("#searchCityForm").on("submit", function (event) {
+    //stop reload page
+    event.preventDefault();
+    //searchcity
+    let city = $("#searchCityInput").val();
+    loadData(city);
+  });
+  //Start with default city
+  loadData("Oslo");
+
+  //FavoriteButton
 });
