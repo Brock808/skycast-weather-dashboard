@@ -1,4 +1,6 @@
 $(function () {
+  //Array for favourites
+  let fav = [];
   // Save Data
   let weatherData = null;
   let cityData = null;
@@ -167,5 +169,24 @@ $(function () {
   //Start with default city
   loadData("Oslo");
 
+  // Favourites section
+  // Favourite render
+  function renderFavourites() {
+    // Clean favourites
+    $("#favouriteList").empty();
+
+    //Make the card
+    for (let i = 0; i < fav.length; i++) {
+      //Adding city to favourites
+      $("#favouriteList").append(`
+    <li class="mainCard w-75 m-2 p-2 mx-auto text-center" style="cursor:pointer">${fav[i]}</li>
+    `);
+    }
+  }
+
   //FavoriteButton
+  $("#btnSave").on("click", function () {
+    fav.push(cityData.results[0].name);
+    renderFavourites();
+  });
 });
