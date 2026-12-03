@@ -10,6 +10,13 @@ $(function () {
       url: `https://geocoding-api.open-meteo.com/v1/search?name=${cityName}&count=5&language=en`,
 
       success: function (data) {
+        if (!data.results) {
+          Swal.fire({
+            text: "City does not exist",
+            icon: "error",
+          });
+          return;
+        }
         cityData = data;
         console.log(cityData);
 
@@ -21,6 +28,19 @@ $(function () {
             console.log(weatherData);
             showData();
           },
+          error: function () {
+            Swal.fire({
+              text: "Something went wrong. Try again later",
+              icon: "warning",
+            });
+          },
+        });
+      },
+
+      error: function () {
+        Swal.fire({
+          text: "Something went wrong. Try again later",
+          icon: "warning",
         });
       },
     });
