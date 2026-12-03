@@ -119,3 +119,14 @@ body {
 .largeIcon {
   width: 300px;
 }
+
+/* btnremovefav */
+.removeFav {
+  background: transparent;
+  transition:
+    opacity 0.2s,
+    color 0.2s;
+}
+.removeFav:hover {
+  color: var(--negativeButtonBackground);
+}

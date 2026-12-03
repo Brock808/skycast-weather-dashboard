@@ -179,14 +179,44 @@ $(function () {
     for (let i = 0; i < fav.length; i++) {
       //Adding city to favourites
       $("#favouriteList").append(`
-    <li class="mainCard w-75 m-2 p-2 mx-auto text-center" style="cursor:pointer">${fav[i]}</li>
+    <li class="mainCard w-75 m-2 p-2 mx-auto text-center position-relative" style="cursor:pointer"><span class="city">${fav[i]}</span><button class="removeFav btn position-absolute end-0 me-2 top-50 translate-middle-y">X</button></li>
     `);
     }
   }
 
   //FavoriteButton
   $("#btnSave").on("click", function () {
-    fav.push(cityData.results[0].name);
-    renderFavourites();
+    //Check if is already in favourites
+    if (!fav.includes(cityData.results[0].name)) {
+      fav.push(cityData.results[0].name);
+      renderFavourites();
+    } else {
+      Swal.fire({
+        icon: "info",
+        text: `${cityData.results[0].name} is already in favourites`,
+      });
+    }
+  });
+
+  //Check which favourite city is clicked
+  $("#favouriteList").on("click", ".city", function () {
+    let city = $(this).text();
+    loadData(city);
+  });
+
+  //Deleting favourites
+  $("#favouriteList").on("click", ".removeFav", function () {
+    let cityName = $(this).closest("li").find(".city").text();
+
+    for (let i = 0; i < fav.length; i++) {
+      if (fav[i] === cityName) {
+        fav.splice(i, 1);
+        renderFavourites();
+        Swal.fire({
+          text: `${cityName} was removed`,
+          icon: "success",
+        });
+      }
+    }
   });
 });
