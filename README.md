@@ -26,10 +26,10 @@ All libraries are loaded from a CDN, so there is nothing to install.
 
 ## APIs
 
-| API | Purpose |
-| --- | --- |
-| [Open-Meteo Geocoding](https://open-meteo.com/en/docs/geocoding-api) | Converts a city name into coordinates |
-| [Open-Meteo Forecast](https://open-meteo.com/en/docs) | Returns the current weather and the daily forecast for those coordinates |
+| API                                                                  | Purpose                                                                  |
+| -------------------------------------------------------------------- | ------------------------------------------------------------------------ |
+| [Open-Meteo Geocoding](https://open-meteo.com/en/docs/geocoding-api) | Converts a city name into coordinates                                    |
+| [Open-Meteo Forecast](https://open-meteo.com/en/docs)                | Returns the current weather and the daily forecast for those coordinates |
 
 Both APIs are free and need no API key.
 
@@ -59,15 +59,6 @@ skycast-weather-dashboard/
     └── logo/
         └── (logo and icon images)
 ```
-
-## Roadmap
-
-- [ ] Refactor the data into classes with inheritance (OOP)
-- [ ] Validate empty searches
-- [ ] Let the user choose between cities with the same name
-- [ ] Loading indicator
-- [ ] Responsive layout for mobile
-- [ ] Deploy with GitHub Pages
 
 ## Author
 
