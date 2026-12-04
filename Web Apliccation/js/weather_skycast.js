@@ -4,6 +4,8 @@ $(function () {
   // Save Data
   let weatherData = null;
   let cityData = null;
+  //Flasg for grades
+  let isFahrenheit = false;
 
   function loadData(cityName) {
     $.ajax({
@@ -118,8 +120,8 @@ $(function () {
       <div class="mainCard mb-3">
       <p class="ps-3 pt-2 fs-2">${dayName}</p>
       <p class="text-center fs-4">${weatherCodeToText(weatherData.daily.weather_code[i])}</p>
-      <p class="ps-2">Max: ${weatherData.daily.temperature_2m_max[i]} ${weatherData.daily_units.temperature_2m_max}</p>
-      <p class=ps-2>Min: ${weatherData.daily.temperature_2m_min[i]} ${weatherData.daily_units.temperature_2m_min}</p>
+      <p class="ps-2">Max: ${formatTemp(weatherData.daily.temperature_2m_max[i])}</p>
+      <p class=ps-2>Min: ${formatTemp(weatherData.daily.temperature_2m_min[i])}</p>
       </div>
     </div>
     `);
@@ -141,9 +143,7 @@ $(function () {
 
     // currentWetherNumber and text and last update
     $("#currentWetherNumber").text(
-      `${
-        weatherData.current.temperature_2m
-      } ${weatherData.current_units.apparent_temperature}`,
+      `${formatTemp(weatherData.current.temperature_2m)}`,
     );
     $("#currentWetherText").html(
       weatherCodeToText(weatherData.current.weather_code),
@@ -152,9 +152,7 @@ $(function () {
 
     //Feels like/ humidity, wind
     $("#feelsLike").text(
-      " " +
-        weatherData.current.apparent_temperature +
-        weatherData.current_units.apparent_temperature,
+      " " + formatTemp(weatherData.current.apparent_temperature),
     );
     $("#humidity").text(
       " " +
@@ -186,8 +184,6 @@ $(function () {
     let city = $("#searchCityInput").val();
     loadData(city);
   });
-  //Start with default city
-  loadData("Oslo");
 
   // Favourites section
   // Favourite render
@@ -239,4 +235,27 @@ $(function () {
       }
     }
   });
+
+  //Functionality temperature button
+  function formatTemp(temp) {
+    if (!isFahrenheit) {
+      return `${temp} °C`;
+    }
+
+    return `${((temp * 9) / 5 + 32).toFixed(1)} °F`;
+  }
+
+  $("#btnChangeGrades").on("click", function () {
+    isFahrenheit = !isFahrenheit;
+    showData();
+
+    !isFahrenheit
+      ? $(".toast-body").text("Temperature in °C")
+      : $(".toast-body").text("Temperature in °F");
+
+    bootstrap.Toast.getOrCreateInstance($("#toastTemp")[0]).show();
+  });
+
+  //Start with default city
+  loadData("Oslo");
 });
