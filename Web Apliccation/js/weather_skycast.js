@@ -7,6 +7,71 @@ $(function () {
   //Flasg for grades
   let isFahrenheit = false;
 
+  class Location {
+    constructor(name, country, latitude, longitude) {
+      this.name = name;
+      this.country = country;
+      this.latitude = latitude;
+      this.longitude = longitude;
+    }
+  }
+  class CurrentWeather extends Location {
+    constructor(
+      name,
+      country,
+      latitude,
+      longitude,
+      temperature,
+      feelsLike,
+      humidity,
+      windSpeed,
+      weatherCode,
+    ) {
+      super(name, country, latitude, longitude);
+      this.temperature = temperature;
+      this.feelsLike = feelsLike;
+      this.humidity = humidity;
+      this.windSpeed = windSpeed;
+      this.weatherCode = weatherCode;
+    }
+  }
+
+  class DailyForecast extends Location {
+    constructor(
+      name,
+      country,
+      latitude,
+      longitude,
+      date,
+      tempMax,
+      tempMin,
+      weatherCode,
+    ) {
+      super(name, country, latitude, longitude);
+      this.date = date;
+      this.tempMax = tempMax;
+      this.tempMin = tempMin;
+      this.weatherCode = weatherCode;
+    }
+
+    getDayName() {
+      const date = new Date(this.date + "T00:00");
+      const dayName = date.toLocaleDateString("en-US", { weekday: "long" });
+      return dayName;
+    }
+  }
+
+  const testDay = new DailyForecast(
+    "Oslo",
+    "Norway",
+    59.91,
+    10.75,
+    "2026-12-09",
+    2.3,
+    -1.8,
+    71,
+  );
+  console.log(testDay.getDayName());
   function loadData(cityName) {
     $.ajax({
       url: `https://geocoding-api.open-meteo.com/v1/search?name=${cityName}&count=5&language=en`,
