@@ -4,7 +4,9 @@ $(function () {
   // Save Data
   let weatherData = null;
   let cityData = null;
-  //Flasg for grades
+  let current = null;
+  let forecastDays = [];
+  //variable for check grades
   let isFahrenheit = false;
 
   class Location {
@@ -26,6 +28,8 @@ $(function () {
       humidity,
       windSpeed,
       weatherCode,
+      humidityUnit,
+      windUnit,
     ) {
       super(name, country, latitude, longitude);
       this.temperature = temperature;
@@ -33,6 +37,8 @@ $(function () {
       this.humidity = humidity;
       this.windSpeed = windSpeed;
       this.weatherCode = weatherCode;
+      this.humidityUnit = humidityUnit;
+      this.windUnit = windUnit;
     }
   }
 
@@ -61,17 +67,6 @@ $(function () {
     }
   }
 
-  const testDay = new DailyForecast(
-    "Oslo",
-    "Norway",
-    59.91,
-    10.75,
-    "2026-12-09",
-    2.3,
-    -1.8,
-    71,
-  );
-  console.log(testDay.getDayName());
   function loadData(cityName) {
     $.ajax({
       url: `https://geocoding-api.open-meteo.com/v1/search?name=${cityName}&count=5&language=en`,
@@ -92,7 +87,39 @@ $(function () {
 
           success: function (data) {
             weatherData = data;
-            console.log(weatherData);
+
+            current = new CurrentWeather(
+              cityData.results[0].name,
+              cityData.results[0].country,
+              cityData.results[0].latitude,
+              cityData.results[0].longitude,
+              data.current.temperature_2m,
+              data.current.apparent_temperature,
+              data.current.relative_humidity_2m,
+              data.current.wind_speed_10m,
+              data.current.weather_code,
+              data.current_units.relative_humidity_2m,
+              data.current_units.wind_speed_10m,
+            );
+
+            // Clean the array
+            forecastDays = [];
+
+            //Refill the new array
+            for (let i = 1; i < data.daily.time.length; i++) {
+              forecastDays.push(
+                new DailyForecast(
+                  cityData.results[0].name,
+                  cityData.results[0].country,
+                  cityData.results[0].latitude,
+                  cityData.results[0].longitude,
+                  data.daily.time[i],
+                  data.daily.temperature_2m_max[i],
+                  data.daily.temperature_2m_min[i],
+                  data.daily.weather_code[i],
+                ),
+              );
+            }
             showData();
           },
           error: function () {
@@ -176,17 +203,14 @@ $(function () {
     $("#nextDaysRow").empty();
 
     //Make the card
-    for (let i = 1; i < weatherData.daily.time.length; i++) {
-      //FixingDaysNameFirst
-      const date = new Date(weatherData.daily.time[i] + "T00:00");
-      const dayName = date.toLocaleDateString("en-US", { weekday: "long" });
+    for (let i = 0; i < forecastDays.length; i++) {
       $("#nextDaysRow").append(`
     <div class="col-4">
       <div class="mainCard mb-3">
-      <p class="ps-3 pt-2 fs-2">${dayName}</p>
-      <p class="text-center fs-4">${weatherCodeToText(weatherData.daily.weather_code[i])}</p>
-      <p class="ps-2">Max: ${formatTemp(weatherData.daily.temperature_2m_max[i])}</p>
-      <p class=ps-2>Min: ${formatTemp(weatherData.daily.temperature_2m_min[i])}</p>
+      <p class="ps-3 pt-2 fs-2">${forecastDays[i].getDayName()}</p>
+      <p class="text-center fs-4">${weatherCodeToText(forecastDays[i].weatherCode)}</p>
+      <p class="ps-2">Max: ${formatTemp(forecastDays[i].tempMax)}</p>
+      <p class=ps-2>Min: ${formatTemp(forecastDays[i].tempMin)}</p>
       </div>
     </div>
     `);
@@ -195,41 +219,24 @@ $(function () {
 
   // Load data on page
   function showData() {
-    if (weatherData === null || cityData === null) {
+    if (current === null) {
       return;
     }
 
     //Start project
     //Update main page
     // City and country
-    $("#updateCity").text(
-      `${cityData.results[0].name}, ${cityData.results[0].country}`,
-    );
+    $("#updateCity").text(`${current.name}, ${current.country}`);
 
     // currentWetherNumber and text and last update
-    $("#currentWetherNumber").text(
-      `${formatTemp(weatherData.current.temperature_2m)}`,
-    );
-    $("#currentWetherText").html(
-      weatherCodeToText(weatherData.current.weather_code),
-    );
+    $("#currentWetherNumber").text(`${formatTemp(current.temperature)}`);
+    $("#currentWetherText").html(weatherCodeToText(current.weatherCode));
     $("#lastUpdate").text(` ${liveClock()}`);
 
     //Feels like/ humidity, wind
-    $("#feelsLike").text(
-      " " + formatTemp(weatherData.current.apparent_temperature),
-    );
-    $("#humidity").text(
-      " " +
-        weatherData.current.relative_humidity_2m +
-        weatherData.current_units.relative_humidity_2m,
-    );
-    $("#wind").text(
-      " " +
-        weatherData.current.wind_speed_10m +
-        " " +
-        weatherData.current_units.wind_speed_10m,
-    );
+    $("#feelsLike").text(" " + formatTemp(current.feelsLike));
+    $("#humidity").text(" " + current.humidity + current.humidityUnit);
+    $("#wind").text(" " + current.windSpeed + " " + current.windUnit);
 
     //load6Days
     loadSixDays();
@@ -268,13 +275,13 @@ $(function () {
   //FavoriteButton
   $("#btnSave").on("click", function () {
     //Check if is already in favourites
-    if (!fav.includes(cityData.results[0].name)) {
-      fav.push(cityData.results[0].name);
+    if (!fav.includes(current.name)) {
+      fav.push(current.name);
       renderFavourites();
     } else {
       Swal.fire({
         icon: "info",
-        text: `${cityData.results[0].name} is already in favourites`,
+        text: `${current.name} is already in favourites`,
       });
     }
   });
