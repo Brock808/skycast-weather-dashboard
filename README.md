@@ -9,7 +9,7 @@ This is my first project working with a public API, built as practice during my 
   <img src="screenshot/SkyCast2.png" alt="SkyCast2" width="65%">
 </p>
 
-**[Live demo](link-de-github-pages)**
+**[Live demo](https://brock808.github.io/skycast-weather-dashboard/Web%20Application/)**
 
 ## Features
 
