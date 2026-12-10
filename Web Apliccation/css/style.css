@@ -34,7 +34,7 @@ body {
     var(--pageBackgroundBottom)
   );
   min-height: 100vh;
-  font-family: "DM Sans", "Segoe UI", Roboto;
+  font-family: "DM Sans", system-ui, sans-serif;
 }
 
 .secondaryText {
