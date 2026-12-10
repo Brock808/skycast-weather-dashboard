@@ -266,7 +266,7 @@ $(function () {
     for (let i = 0; i < fav.length; i++) {
       //Adding city to favourites
       $("#favouriteList").append(`
-    <li class="mainCard w-75 m-2 p-2 mx-auto text-center position-relative" style="cursor:pointer"><span class="city">${fav[i]}</span><button class="removeFav btn position-absolute end-0 me-2 top-50 translate-middle-y">X</button></li>
+    <li class="favItem mainCard w-75 m-2 p-2 mx-auto text-center position-relative" role="button"><span class="city">${fav[i]}</span><button class="removeFav btn position-absolute end-0 me-2 top-50 translate-middle-y">X</button></li>
     `);
     }
   }
@@ -286,8 +286,8 @@ $(function () {
   });
 
   //Check which favourite city is clicked
-  $("#favouriteList").on("click", ".city", function () {
-    let city = $(this).text();
+  $("#favouriteList").on("click", ".favItem", function () {
+    let city = $(this).find(".city").text();
     loadData(city);
   });
 
