@@ -4,6 +4,13 @@ SkyCast is a weather dashboard built with HTML, CSS, Bootstrap and JavaScript/jQ
 
 This is my first project working with a public API, built as practice during my studies at Noroff.
 
+<p align="center">
+  <img src="screenshot/SkyCast1.png" alt="SkyCast1" width="65%">
+  <img src="screenshot/SkyCast2.png" alt="SkyCast2" width="65%">
+</p>
+
+**[Live demo](link-de-github-pages)**
+
 ## Features
 
 - **Current weather** for the selected city: temperature, feels like, humidity, wind, a weather description with icon, and the time of the last update.
