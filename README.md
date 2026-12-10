@@ -5,8 +5,8 @@ SkyCast is a weather dashboard built with HTML, CSS, Bootstrap and JavaScript/jQ
 This is my first project working with a public API, built as practice during my studies at Noroff.
 
 <p align="center">
-  <img src="screenshot/SkyCast1.png" alt="SkyCast1" width="65%">
-  <img src="screenshot/SkyCast2.png" alt="SkyCast2" width="65%">
+  <img src="Screenshot/SkyCast1.png" alt="SkyCast1" width="65%">
+  <img src="Screenshot/SkyCast2.png" alt="SkyCast2" width="65%">
 </p>
 
 **[Live demo](https://brock808.github.io/skycast-weather-dashboard/Web%20Application/)**
