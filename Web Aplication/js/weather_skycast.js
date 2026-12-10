@@ -223,14 +223,13 @@ $(function () {
       return;
     }
 
-    //Start project
     //Update main page
     // City and country
     $("#updateCity").text(`${current.name}, ${current.country}`);
 
-    // currentWetherNumber and text and last update
-    $("#currentWetherNumber").text(`${formatTemp(current.temperature)}`);
-    $("#currentWetherText").html(weatherCodeToText(current.weatherCode));
+    // currentWeatherNumber and text and last update
+    $("#currentWeatherNumber").text(`${formatTemp(current.temperature)}`);
+    $("#currentWeatherText").html(weatherCodeToText(current.weatherCode));
     $("#lastUpdate").text(` ${liveClock()}`);
 
     //Feels like/ humidity, wind
@@ -317,7 +316,7 @@ $(function () {
     return `${((temp * 9) / 5 + 32).toFixed(1)} °F`;
   }
 
-  $("#btnChangeGrades").on("click", function () {
+  $("#btnChangeUnits").on("click", function () {
     isFahrenheit = !isFahrenheit;
     showData();
 

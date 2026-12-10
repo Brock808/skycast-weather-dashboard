@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="en" data-bs-theme="light">
   <head>
-    <title>Title</title>
+    <title>SkyCast</title>
     <!-- Required meta tags -->
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
@@ -41,11 +41,7 @@
           id="hudSkyCast"
           class="d-flex justify-content-between align-items-center p-3 mt-4"
         >
-          <img
-            src="logo/skycast-small-icon.png"
-            alt="smaillIcon"
-            class="iconSmall"
-          />
+          <img src="logo/skycast-small-icon.png" alt="" class="iconSmall" />
           <h1>SkyCast</h1>
           <form
             id="searchCityForm"
@@ -60,7 +56,7 @@
             />
             <button id="btnSearch" class="searchButton btn">Search</button>
           </form>
-          <button id="btnChangeGrades" class="btn positiveButton">
+          <button id="btnChangeUnits" class="btn positiveButton">
             °C / °F
           </button>
         </div>
@@ -89,9 +85,9 @@
                 class="d-flex pt-2 justify-content-around align-items-center"
               >
                 <div class="text-center">
-                  <p id="currentWetherNumber" class="display-1 mx-auto">4"</p>
-                  <p id="currentWetherText" class="secondaryText">
-                    current weather
+                  <p id="currentWeatherNumber" class="display-1 mx-auto">4"</p>
+                  <p id="currentWeatherText" class="secondaryText">
+                    Current Weather
                   </p>
                   <p class="secondaryText">
                     Last update:<span id="lastUpdate"></span>
@@ -121,11 +117,7 @@
     <footer id="footer">
       <hr />
       <div class="container d-flex justify-content-center align-items-center">
-        <img
-          class="largeIcon"
-          src="logo/skycast-large-icon.png"
-          alt="footerIcon"
-        />
+        <img class="largeIcon" src="logo/skycast-large-icon.png" alt="" />
         <p class="secondaryText">
           First project with API by Marcos Cattaneo student at Noroff Norway
         </p>
